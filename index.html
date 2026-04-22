@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Viila | Premium Fast Food</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons (Heroicons alternative that works perfectly with CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Smooth scrolling aur animations ke liye custom styles */
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .view-section { display: none; }
+        .view-section.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900 selection:bg-orange-200 selection:text-orange-900">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer gap-2 group" onclick="navigateTo('home')">
+                    <div class="bg-orange-500 p-2 rounded-xl group-hover:bg-orange-600 transition">
+                        <i data-lucide="pizza" class="text-white w-8 h-8"></i>
+                    </div>
+                    <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-600 to-red-600">
+                        Pizza Viila
+                    </span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <button onclick="navigateTo('menu')" class="nav-btn font-semibold text-lg text-gray-700 hover:text-orange-500 transition" data-target="menu">Our Menu</button>
+                    <button onclick="navigateTo('about')" class="nav-btn font-semibold text-lg text-gray-700 hover:text-orange-500 transition" data-target="about">About</button>
+                    <button onclick="toggleContactModal(true)" class="bg-orange-100 text-orange-600 px-6 py-2.5 rounded-full font-bold hover:bg-orange-200 transition active:scale-95">
+                        Contact Us
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-orange-600">
+                        <i data-lucide="menu" id="mobile-menu-icon" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="flex flex-col px-4 pt-2 pb-4 space-y-2">
+                <button onclick="navigateTo('menu')" class="text-left py-3 font-semibold text-gray-700 hover:text-orange-600 border-b border-gray-50">Our Menu</button>
+                <button onclick="navigateTo('about')" class="text-left py-3 font-semibold text-gray-700 hover:text-orange-600 border-b border-gray-50">About</button>
+                <button onclick="toggleContactModal(true); toggleMobileMenu();" class="text-left py-3 font-semibold text-orange-600">Contact Us</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT VIEWS -->
+    <main class="min-h-screen">
+        
+        <!-- 1. HOME VIEW -->
+        <div id="home-view" class="view-section active">
+            <!-- Hero Section -->
+            <section class="relative h-[80vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=2000&q=80')">
+                    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+                </div>
+                <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+                    <span class="inline-block py-1 px-3 rounded-full bg-orange-500/20 text-orange-300 font-semibold tracking-wider mb-6 border border-orange-500/30">
+                        CRISPY, CHEESY, CRAZY GOOD
+                    </span>
+                    <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight drop-shadow-lg">
+                        Taste the Magic in <br/> <span class="text-orange-500">Every Slice!</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light">
+                        Made with hand-tossed dough, signature sauces, and premium toppings. Satisfy your ultimate food cravings right now.
+                    </p>
+                    <button onclick="navigateTo('menu')" class="bg-orange-500 text-white px-10 py-4 rounded-full font-bold text-xl hover:bg-orange-600 transition shadow-xl shadow-orange-500/40 hover:-translate-y-1 active:scale-95 flex items-center gap-3 mx-auto">
+                        View Menu <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Best Sellers -->
+            <section class="py-20 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-black text-gray-800 mb-4">Our Best Sellers</h2>
+                        <div class="w-24 h-1.5 bg-orange-500 mx-auto rounded-full"></div>
+                        <p class="text-gray-500 mt-4 text-lg">The dishes our customers can't stop ordering.</p>
+                    </div>
+                    <div id="best-sellers-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Best Sellers rendered by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews -->
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-black text-gray-800 mb-4">Happy Customers</h2>
+                        <div class="w-24 h-1.5 bg-orange-500 mx-auto rounded-full"></div>
+                    </div>
+                    <div id="reviews-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Reviews rendered by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section class="py-16 bg-orange-500">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+                        <div class="flex flex-col items-center">
+                            <i data-lucide="shield-check" class="w-12 h-12 mb-4 text-orange-100"></i>
+                            <h3 class="text-xl font-bold mb-2">100% Purity</h3>
+                            <p class="text-orange-100 text-sm">Finest ingredients</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <i data-lucide="thumbs-up" class="w-12 h-12 mb-4 text-orange-100"></i>
+                            <h3 class="text-xl font-bold mb-2">High Trust</h3>
+                            <p class="text-orange-100 text-sm">Loved by thousands</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <i data-lucide="sparkles" class="w-12 h-12 mb-4 text-orange-100"></i>
+                            <h3 class="text-xl font-bold mb-2">Top Hygiene</h3>
+                            <p class="text-orange-100 text-sm">Strict quality control</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <i data-lucide="check-circle" class="w-12 h-12 mb-4 text-orange-100"></i>
+                            <h3 class="text-xl font-bold mb-2">Premium Quality</h3>
+                            <p class="text-orange-100 text-sm">Chef crafted recipes</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 2. MENU VIEW -->
+        <div id="menu-view" class="view-section py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-black text-gray-800 mb-4">Our Menu</h1>
+                    <div class="w-24 h-1.5 bg-orange-500 mx-auto rounded-full mb-6"></div>
+                    <p class="text-xl text-gray-500 max-w-2xl mx-auto">Explore our wide range of mouth-watering delicacies crafted to perfection.</p>
+                </div>
+
+                <!-- Pizzas -->
+                <div class="mb-16">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center gap-3">
+                        <i data-lucide="pizza" class="text-orange-500 w-8 h-8"></i> Delicious Pizzas
+                    </h2>
+                    <div id="pizzas-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+                </div>
+
+                <!-- Burgers -->
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center gap-3">
+                        <i data-lucide="utensils" class="text-orange-500 w-8 h-8"></i> Premium Burgers
+                    </h2>
+                    <div id="burgers-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PRODUCT VIEW -->
+        <div id="product-view" class="view-section py-12 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="navigateTo('menu')" class="text-gray-500 hover:text-orange-600 mb-8 flex items-center gap-2 font-medium transition">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i> Back to Menu
+                </button>
+
+                <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden flex flex-col md:flex-row">
+                    <div class="md:w-1/2">
+                        <img id="prod-image" src="" alt="Product" class="w-full h-[400px] md:h-full object-cover"/>
+                    </div>
+                    
+                    <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                        <div id="prod-type" class="inline-block bg-orange-100 text-orange-600 px-4 py-1.5 rounded-full font-bold text-sm mb-4 w-fit"></div>
+                        <h1 id="prod-name" class="text-4xl font-black text-gray-800 mb-4 leading-tight"></h1>
+                        <p id="prod-desc" class="text-gray-500 text-lg mb-8 leading-relaxed"></p>
+                        
+                        <!-- Pricing Container (Dynamic) -->
+                        <div id="prod-pricing-container" class="mb-10 pb-8 border-b border-gray-100">
+                            <!-- JS will inject pricing logic here -->
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Direct Call Button -->
+                            <a href="tel:+919812883979" class="w-full bg-emerald-600 text-white font-bold py-3.5 sm:py-4 px-2 rounded-full hover:bg-emerald-700 transition shadow-lg shadow-emerald-500/30 flex justify-center items-center gap-2 sm:gap-3 text-sm sm:text-lg active:scale-95 whitespace-nowrap">
+                                <i data-lucide="phone" class="w-4 h-4 sm:w-5 sm:h-5"></i> Order on Call - +91 98218 83979
+                            </a>
+                            
+                            <div class="grid grid-cols-2 gap-2 sm:gap-4">
+                                <button class="w-full bg-[#FC8019] text-white font-bold py-3 sm:py-3.5 px-1 sm:px-2 rounded-full hover:bg-[#e06d12] transition flex justify-center items-center gap-1 sm:gap-2 shadow-md hover:shadow-lg active:scale-95 text-xs sm:text-base whitespace-nowrap">
+                                    Order on Swiggy
+                                </button>
+                                <button class="w-full bg-[#E23744] text-white font-bold py-3 sm:py-3.5 px-1 sm:px-2 rounded-full hover:bg-[#c92e3a] transition flex justify-center items-center gap-1 sm:gap-2 shadow-md hover:shadow-lg active:scale-95 text-xs sm:text-base whitespace-nowrap">
+                                    Order on Zomato
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. ABOUT VIEW -->
+        <div id="about-view" class="view-section py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="About us class="rounded-3xl shadow-2xl z-10 relative" />
+                            <div class="absolute -bottom-8 -right-8 w-64 h-64 bg-orange-200 rounded-full blur-3xl -z-10"></div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <h1 class="text-4xl md:text-5xl font-black text-gray-800 mb-6">The Story of <br/><span class="text-orange-500"> Pizza Viila </span></h1>
+                        <div class="w-20 h-1.5 bg-orange-500 rounded-full mb-8"></div>
+                        <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                            Founded with a passion for authentic flavors and perfect crusts, Pizza Viila started as a small kitchen dream and has grown into the city's favorite spot for premium fast food.
+                        </p>
+                        <p class="text-gray-600 text-lg mb-10 leading-relaxed">
+                            We believe in using only the freshest ingredients—hand-picked vegetables, secret blend of spices, and 100% real cheese. Every bite you take is crafted with love and dedication to food excellence.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-orange-100 p-3 rounded-xl text-orange-600">
+                                    <i data-lucide="pizza" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Authentic Recipes</h4>
+                                    <p class="text-sm text-gray-500">Generations old secrets</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="bg-orange-100 p-3 rounded-xl text-orange-600">
+                                    <i data-lucide="check-circle" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Quality First</h4>
+                                    <p class="text-sm text-gray-500">No compromises</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-slate-700 pb-12">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <i data-lucide="pizza" class="text-orange-500 w-8 h-8"></i>
+                        <span class="text-2xl font-bold text-white">Pizza Viila </span>
+                    </div>
+                    <p class="text-slate-400 mb-6 leading-relaxed">
+                        Serving the most delicious, premium, and hygienic fast food to satisfy your cravings instantly!
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/919821883979" target="_blank" class="bg-green-500 p-2 rounded-full hover:bg-green-600 transition hover:-translate-y-1">
+                            <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+                        </a>
+                        <button class="bg-slate-800 p-2 rounded-full hover:bg-blue-600 transition hover:-translate-y-1">
+                            <i data-lucide="facebook" class="w-5 h-5 text-white"></i>
+                        </button>
+                        <button class="bg-slate-800 p-2 rounded-full hover:bg-pink-600 transition hover:-translate-y-1">
+                            <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-orange-500">Quick Links</h3>
+                    <ul class="space-y-4">
+                        <li><button onclick="navigateTo('menu')" class="text-slate-400 hover:text-orange-400 transition flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Our Menu</button></li>
+                        <li><button onclick="navigateTo('about')" class="text-slate-400 hover:text-orange-400 transition flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> About</button></li>
+                        <li><button onclick="toggleContactModal(true)" class="text-slate-400 hover:text-orange-400 transition flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Contact Us</button></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6 text-orange-500">Get In Touch</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-slate-400 mt-1"></i>
+                            <span class="text-slate-400">Shop No. 12, Food Court Avenue,<br/>New Delhi, 110001</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-slate-400"></i>
+                            <span class="text-slate-400">+91 98218 83979</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-slate-400"></i>
+                            <span class="text-slate-400">mailhere@mail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-slate-500 text-sm">
+                &copy; <span id="currentYear"></span>  Pizza Viila all right reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- CONTACT MODAL -->
+    <div id="contact-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden transform transition-all fade-in">
+            <div class="bg-orange-500 p-6 text-center relative">
+                <button onclick="toggleContactModal(false)" class="absolute top-4 right-4 text-white/80 hover:text-white bg-black/10 rounded-full p-1 transition">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+                <h2 class="text-2xl font-bold text-white mb-2">Contact Us</h2>
+                <p class="text-orange-100">We'd love to hear from you!</p>
+            </div>
+            
+            <div class="p-8 space-y-6">
+                <a href="https://wa.me/919821883979" target="_blank" class="w-full flex items-center justify-center gap-3 bg-green-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-green-600 transition shadow-lg shadow-green-500/30 active:scale-95">
+                    <i data-lucide="message-circle" class="w-6 h-6"></i>
+                    Chat on WhatsApp
+                </a>
+
+                <div class="space-y-4 pt-4 border-t border-gray-100">
+                    <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl">
+                        <div class="bg-blue-100 p-3 rounded-full text-blue-600">
+                            <i data-lucide="phone" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">Call Us</p>
+                            <p class="text-lg font-bold text-gray-800">+91 98218 83979</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl">
+                        <div class="bg-red-100 p-3 rounded-full text-red-600">
+                            <i data-lucide="mail" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">Email Us</p>
+                            <p class="font-bold text-gray-800">mailhere@mail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl">
+                        <div class="bg-orange-100 p-3 rounded-full text-orange-600">
+                            <i data-lucide="map-pin" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium">Address</p>
+                            <p class="font-bold text-gray-800">Shop No. 12, Food Court Avenue</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA ---
+        const menuItems = [
+            { id: 1, name: "Margherita Magic", type: "Pizza", description: "Classic delight with 100% real mozzarella cheese and our secret tomato sauce.", price: 199, image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80", isBestSeller: true },
+            { id: 2, name: "Pepperoni Paradise", type: "Pizza", description: "Loaded with spicy pepperoni and gooey cheese on a crispy crust.", price: 349, image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80", isBestSeller: true },
+            { id: 3, name: "Veggie Supreme", type: "Pizza", description: "Farm fresh onions, crisp capsicum, paneer, and mushrooms.", price: 299, image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=800&q=80", isBestSeller: true },
+            { id: 4, name: "Double Cheese Burger", type: "Burger", description: "Juicy double patty layered with melted cheddar cheese and fresh lettuce.", price: 149, image: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80", isBestSeller: true },
+            { id: 5, name: "Spicy Paneer Tikka", type: "Pizza", description: "Desi twist with spicy marinated paneer, red paprika, and mint mayo.", price: 329, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80", isBestSeller: false },
+            { id: 6, name: "Crispy Chicken Burger", type: "Burger", description: "Crispy fried chicken breast, creamy mayo, and fresh veggies.", price: 179, image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=80", isBestSeller: false }
+        ];
+
+        const reviews = [
+            { id: 1, name: "Rahul Sharma", photo: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=200&q=80", text: "Absolutely the best pizza in town! The crust is perfect and the toppings are so fresh. Highly recommended!", rating: 5 },
+            { id: 2, name: "Priya Singh", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80", text: "Craving satisfied! The double cheese burger is out of this world. Delivery was super fast too.", rating: 5 },
+            { id: 3, name: "Aman Verma", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80", text: "Premium quality food. You can really taste the authenticity in their ingredients. New favorite spot!", rating: 5 }
+        ];
+
+        let currentProduct = null;
+        let selectedPizzaSize = 'Medium';
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            renderBestSellers();
+            renderReviews();
+            renderMenu();
+            lucide.createIcons(); // Initialize Icons
+        });
+
+        // --- NAVIGATION ---
+        function navigateTo(viewId) {
+            // Hide all views
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            // Show target view
+            document.getElementById(viewId + '-view').classList.add('active');
+            
+            // Update active nav links
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.dataset.target === viewId) {
+                    btn.classList.add('text-orange-600');
+                    btn.classList.remove('text-gray-700');
+                } else {
+                    btn.classList.remove('text-orange-600');
+                    btn.classList.add('text-gray-700');
+                }
+            });
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(!mobileMenu.classList.contains('hidden')) {
+                toggleMobileMenu();
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        // --- MODALS & MENUS ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                menu.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        function toggleContactModal(show) {
+            const modal = document.getElementById('contact-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // --- RENDERING FUNCTIONS ---
+        function createProductCard(product) {
+            return `
+                <div class="bg-white rounded-3xl shadow-md hover:shadow-2xl transition duration-300 overflow-hidden group border border-gray-100">
+                    <div class="relative h-64 overflow-hidden bg-gray-100">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"/>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-sm font-bold text-orange-600 shadow-sm">
+                            ${product.type}
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800 leading-tight">${product.name}</h3>
+                            <span class="text-xl font-black text-orange-600">₹${product.price}</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-6 line-clamp-2">${product.description}</p>
+                        <button onclick="openProduct(${product.id})" class="w-full bg-orange-500 text-white font-bold py-3 sm:py-3.5 rounded-full hover:bg-orange-600 transition shadow-lg shadow-orange-500/30 active:scale-95 flex justify-center items-center gap-2 text-sm sm:text-base">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderBestSellers() {
+            const container = document.getElementById('best-sellers-container');
+            const bestSellers = menuItems.filter(item => item.isBestSeller);
+            container.innerHTML = bestSellers.map(createProductCard).join('');
+        }
+
+        function renderMenu() {
+            const pizzasContainer = document.getElementById('pizzas-container');
+            const burgersContainer = document.getElementById('burgers-container');
+            
+            const pizzas = menuItems.filter(item => item.type === 'Pizza');
+            const burgers = menuItems.filter(item => item.type === 'Burger');
+
+            pizzasContainer.innerHTML = pizzas.map(createProductCard).join('');
+            burgersContainer.innerHTML = burgers.map(createProductCard).join('');
+        }
+
+        function renderReviews() {
+            const container = document.getElementById('reviews-container');
+            let starsHtml = `<div class="flex text-orange-400">` + `<i data-lucide="star" class="w-4 h-4 fill-current"></i>`.repeat(5) + `</div>`;
+            
+            container.innerHTML = reviews.map(review => `
+                <div class="bg-gray-50 p-8 rounded-3xl relative border border-gray-100">
+                    <div class="absolute -top-6 left-8 bg-orange-500 text-white p-3 rounded-full shadow-lg">
+                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-8 mt-4 text-lg leading-relaxed">"${review.text}"</p>
+                    <div class="flex items-center gap-4">
+                        <img src="${review.photo}" alt="${review.name}" class="w-14 h-14 rounded-full object-cover border-2 border-orange-200" />
+                        <div>
+                            <h4 class="font-bold text-gray-800">${review.name}</h4>
+                            ${starsHtml}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- PRODUCT PAGE LOGIC ---
+        function openProduct(id) {
+            currentProduct = menuItems.find(item => item.id === id);
+            selectedPizzaSize = 'Medium'; // Reset size
+            
+            document.getElementById('prod-image').src = currentProduct.image;
+            document.getElementById('prod-type').textContent = currentProduct.type;
+            document.getElementById('prod-name').textContent = currentProduct.name;
+            document.getElementById('prod-desc').textContent = currentProduct.description;
+            
+            updateProductPricing();
+            navigateTo('product');
+        }
+
+        function setPizzaSize(size) {
+            selectedPizzaSize = size;
+            updateProductPricing();
+        }
+
+        function updateProductPricing() {
+            const pricingContainer = document.getElementById('prod-pricing-container');
+            
+            if (currentProduct.type === 'Pizza') {
+                const prices = {
+                    Small: currentProduct.price,
+                    Medium: currentProduct.price + 100,
+                    Large: currentProduct.price + 200
+                };
+                
+                pricingContainer.innerHTML = `
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
+                        ${['Small', 'Medium', 'Large'].map(size => `
+                            <button onclick="setPizzaSize('${size}')" class="py-2 rounded-full font-bold border-2 transition-all text-sm sm:text-base whitespace-nowrap ${selectedPizzaSize === size ? 'bg-orange-50 text-orange-600 border-orange-500 shadow-sm' : 'bg-white text-gray-500 border-gray-100 hover:border-orange-200'}">
+                                ${size}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="text-4xl font-black text-orange-600">
+                        ₹${prices[selectedPizzaSize]}
+                    </div>
+                `;
+            } else {
+                // For Burgers
+                pricingContainer.innerHTML = `
+                    <div class="text-4xl font-black text-orange-600 flex items-end gap-2">
+                        ₹${currentProduct.price} <span class="text-lg text-gray-500 font-medium mb-1">/ per piece</span>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
